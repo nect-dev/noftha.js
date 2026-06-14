@@ -1,0 +1,58 @@
+{
+  "name": "@nect-dev/noftha",
+  "version": "0.1.0",
+  "description": "JavaScript / TypeScript client library and bot helper for noftha.com",
+  "keywords": [
+    "noftha",
+    "noftha.com",
+    "client",
+    "bot",
+    "sns",
+    "api"
+  ],
+  "homepage": "https://noftha.com/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/nect-dev/noftha.js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nect-dev/noftha.js/issues"
+  },
+  "license": "AGPL-3.0-only",
+  "author": "Nect.Dev",
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "devDependencies": {
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

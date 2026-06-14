@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+cookie.txt
+.env
+.DS_Store
+coverage/

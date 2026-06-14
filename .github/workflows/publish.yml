@@ -1,0 +1,41 @@
+name: Publish to npm
+
+# GitHub の Release を publish したときに npm へ自動公開する。
+# Trusted Publishing (OIDC) を使うため npm トークンは不要。
+#   事前準備: npmjs.com の @nect-dev/noftha パッケージ設定で
+#   "Trusted Publisher" にこのリポジトリ / ワークフローを登録しておく。
+#   （トークン方式にする場合は下部のコメントを参照）
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC (provenance / trusted publishing) に必須
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          registry-url: https://registry.npmjs.org
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run build
+
+      # Trusted Publishing (OIDC) を使う場合はトークン不要。
+      - run: npm publish --provenance --access public
+      # トークン方式にする場合は上を下に差し替え、リポジトリ Secrets に
+      # NPM_TOKEN を登録する:
+      #   - run: npm publish --provenance --access public
+      #     env:
+      #       NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
